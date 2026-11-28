@@ -24,23 +24,34 @@ public class SporAlani {
 	}
 	
 	public void alanEkle() {
-		// Spor alanını ekleme işlemi
+		aktif = true;
 	}
 	
-	public void alanGuncelle() {
-		 // Spor alanını güncelleme işlemi
+	public void alanGuncelle(String alanAdi, String alanTuru, double saatlikUcret) {
+		 if (alanAdi != null && alanTuru != null && saatlikUcret  >= 0) {
+			 this.alanAdi = alanAdi ;
+			 this.alanTuru = alanTuru;
+			 this.saatlikUcret = saatlikUcret;
+		 }
 	}
 	
 	public void alanSil() {
-		// Spor alanını silme işlemi
+		aktif = false;
 	}
 	
 	public boolean uygunMu(Date tarih, Time bas, Time bit) {
-		// uygunluk kontrolü sonra eklenecek
-		return false;
+		if (!aktif || tarih == null || bas == null || bit == null) {
+			return false;
+		}
+		if (bit.getTime() <= bas.getTime()) {
+			return false;
+		}
+		long sure = (bit.getTime() - bas.getTime()) / 60000;
+		return sure >= minRezervasyonSuresi 
+				&& sure <= maxRezervasyonSuresi ;
 	}
 	
-	public void rezevasyonSuresiGuncelle(int min, int max) {
+	public void rezervasyonSuresiGuncelle(int min, int max) {
 		if (min > 0 && max >= min) {
 			this.minRezervasyonSuresi = min;
 			this.maxRezervasyonSuresi = max;
