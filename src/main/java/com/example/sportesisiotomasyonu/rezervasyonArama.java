@@ -10,14 +10,14 @@ public class rezervasyonArama {
         this.liste=liste;
     } 
     public List<Rezervasyon> musteriyeGoreAra(int musteriId){
-        List<Rezervasyon> sonuc= new ArrayList<>();
+        List<Rezervasyon> sonuc = new ArrayList<>();
         RezervasyonDugumu mevcut = liste.getBas();
         while (mevcut!=null){
             Rezervasyon rezervasyon = mevcut.getVeri();
             if(rezervasyon.getMusteri().getMusteriId()==musteriId){
                 sonuc.add(rezervasyon);
             }
-            mevcut=mevcut.getSonraki();
+            mevcut=mevcut.getSonraki(); 
         }
         return sonuc;
     }

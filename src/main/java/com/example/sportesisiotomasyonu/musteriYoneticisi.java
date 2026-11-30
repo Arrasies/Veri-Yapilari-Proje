@@ -1,43 +1,53 @@
 package com.example.sportesisiotomasyonu;
-import java.util.List;
-import java.util.ArrayList;
+
 
 public class musteriYoneticisi {
-    private List<Musteri> musteriListesi;
+    private Musteri[] musteriListesi = new Musteri[30];
+    private int musteriSayisi = 0;
+    
+    public void musteriEkle(Musteri m) {
+        if (musteriSayisi < 100) {
+            musteriListesi[musteriSayisi] = m;
+            musteriSayisi++;
+         }
+    }
+    public void musteriSil(int id) {
+        for (int i = 0; i < musteriSayisi; i++) {
 
-    public musteriYoneticisi(){
-        this.musteriListesi= new ArrayList<>();
-    }
-    public void musteriEkle(Musteri m){
-        musteriListesi.add(m);
-    }
-    public void musteriSil(int id){
-        for(int i=0; i<musteriListesi.size(); i++){
-            if(musteriListesi.get(i).getMusteriId()==id){
-                musteriListesi.remove(i);
+            if (musteriListesi[i].getMusteriId() == id) {
+
+                for (int j = i; j < musteriSayisi - 1; j++) {
+                    musteriListesi[j] = musteriListesi[j + 1];
+                }
+
+                musteriListesi[musteriSayisi - 1] = null;
+                musteriSayisi--;
                 return;
             }
         }
     }
-    public void musteriGuncelle(Musteri m){
-        for (int i=0; i<musteriListesi.size(); i++);{ 
-           if(musteriListesi.get(i).getMusteriId()== m.getMusteriId()){ 
-            musteriListesi.set(i,m);
-            return;
+    public void musteriGuncelle(Musteri m) {
+        for (int i = 0; i < musteriSayisi; i++) {
+
+            if (musteriListesi[i].getMusteriId() == m.getMusteriId()) {
+                musteriListesi[i] = m;
+                return;
            }
         }
    }
-    public Musteri musteriAra(int musteriId){
-        for (Musteri m: musteriListesi){
-            if(m.getMusteriId()==musteriId){
-                return m;
+    public Musteri musteriAra(int musteriId) {
+        for (int i = 0; i < musteriSayisi; i++) {
+
+            if (musteriListesi[i].getMusteriId() == musteriId) {
+                return musteriListesi[i];
+
             }
         }
         return null;
     }
-    public void musteriListele(){
-        for(Musteri m:musteriListesi){
-            System.out.println(m.getAdSoyad());
+    public void musteriListele() {
+        for (int i = 0; i < musteriSayisi; i++) {
+            System.out.println(musteriListesi[i].getAdSoyad());
         }
     }
 }
